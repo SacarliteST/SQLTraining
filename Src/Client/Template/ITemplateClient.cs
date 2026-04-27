@@ -1,0 +1,8 @@
+﻿using SqlPenitrator.Contracts.Template;
+
+namespace SqlPenitrator.Client.Template;
+
+/// <summary>
+/// Интерфейс клиента палет
+/// </summary>
+public interface ITemplateClient : ITemplateClientBase<TemplateResponse, TemplateResponse, CreateOrUpdateTemplateRequest, Guid>;

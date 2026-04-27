@@ -1,0 +1,16 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using SqlPenitrator.Domain;
+
+namespace SqlPenitrator.Data.Template;
+
+internal sealed class DbmsDictionaryConfig : IEntityTypeConfiguration<DbmsDictionary>
+{
+    public void Configure(EntityTypeBuilder<DbmsDictionary> builder)
+    {
+        builder.ToTable("Dbms_Dictionary");
+        builder.HasKey(x => x.Id);
+        builder.Property(x => x.DbmsName).IsRequired().HasMaxLength(64);
+        builder.Property(x => x.DbmsSystemName).IsRequired().HasMaxLength(64);
+    }
+}

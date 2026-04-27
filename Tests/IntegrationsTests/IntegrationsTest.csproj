@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <UserSecretsId>db97b14a-293b-4495-b702-b4e251ded625</UserSecretsId>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="AutoFixture" />
+        <PackageReference Include="coverlet.collector" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+        <PackageReference Include="Shouldly" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" />
+        <PackageReference Include="Testcontainers.PostgreSql" />
+        <PackageReference Include="xunit" />
+    </ItemGroup>
+    <ItemGroup>
+        <Using Include="Xunit" />
+    </ItemGroup>
+    <ItemGroup>
+      <ProjectReference Include="..\..\Src\Client\Client.csproj" />
+      <ProjectReference Include="..\..\Src\Contracts\Contracts.csproj" />
+      <ProjectReference Include="..\..\Src\Host\Host.csproj" />
+      <ProjectReference Include="..\TestsCommon\TestsCommon.csproj" />
+    </ItemGroup>
+</Project>
