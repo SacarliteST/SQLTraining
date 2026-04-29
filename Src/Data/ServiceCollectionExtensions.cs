@@ -1,14 +1,14 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using SqlPenitrator.Application.Services;
-using SqlPenitrator.Application.SqlTrening;
-using SqlPenitrator.Data.Core;
-using SqlPenitrator.Data.Core.Configurations;
-using SqlPenitrator.Data.Core.Migrations;
-using SqlPenitrator.Data.SqlTreining;
-using SqlPenitrator.Data.Template;
+using SqlTraining.Application.Common;
+using SqlTraining.Application.Identity;
+using SqlTraining.Application.SqlTrening;
+using SqlTraining.Data.Core;
+using SqlTraining.Data.Core.Configurations;
+using SqlTraining.Data.Core.Migrations;
+using SqlTraining.Data.SqlTreining;
 
-namespace SqlPenitrator.Data;
+namespace SqlTraining.Data;
 
 /// <summary>
 /// Добавляет методы расширения для регистрации сущностей слоя Data
@@ -31,6 +31,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IPhysicalTypeRepository, PhysicalTypeRepository>();
         services.AddScoped<ITypeMappingRepository, TypeMappingRepository>();
         services.AddScoped<IParameterDefinitionRepository, ParameterDefinitionRepository>();
+        services.AddScoped<IAttemptRepository, AttemptRepository>();
 
         services.AddScoped<ITargetDbRepository, TargetDbRepository>();
         services.AddScoped<IMetaTableRepository, MetaTableRepository>();
@@ -45,6 +46,9 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IReferenceQueryRepository, ReferenceQueryRepository>();
         services.AddScoped<ISqlTaskRepository, SqlTaskRepository>();
 
+        services.AddScoped<IUnitOfWork, UnitOfWork<SqlTrainingDbContext>>();
+
+        services.AddScoped<ICurrentUserContext, CurrentUserContext>();
         return services;
     }
 }

@@ -1,37 +1,70 @@
-﻿namespace SqlPenitrator.Domain;
+﻿using SqlTraining.Domain.Common;
+using SqlTraining.Domain.Identifiers;
+
+namespace SqlTraining.Domain;
 
 /// <summary>
-/// Значение ячейки (EAV)
+/// Значение конкретной ячейки данных (атомарный элемент EAV).
 /// </summary>
-public sealed class CellValue
+public sealed class CellValue : AuditableEntity<CellValueId, IdentityUserId>
 {
-    public Guid Id { get; private set; }
-    public Guid DataRecordId { get; private set; }
-    public Guid MetaAttributeId { get; private set; }
+    /// <summary>
+    /// Идентификатор строки данных (якоря).
+    /// </summary>
+    public DataRecordId DataRecordId { get; private set; }
+
+    /// <summary>
+    /// Идентификатор мета-атрибута (колонки).
+    /// </summary>
+    public MetaAttributeId MetaAttributeId { get; private set; }
+
+    /// <summary>
+    /// Строковое представление значения в ячейке.
+    /// </summary>
     public string? TextValue { get; private set; }
 
-    // Navigation properties
-    public DataRecord DataRecord { get; private set; } = null!;
-    public MetaAttribute MetaAttribute { get; private set; } = null!;
+    /// <summary>
+    /// Навигационное свойство строки данных.
+    /// </summary>
+    public DataRecord DataRecord { get; private set; } = default!;
 
-    private CellValue(Guid? id, Guid dataRecordId, Guid metaAttributeId, string? textValue)
+    /// <summary>
+    /// Навигационное свойство мета-атрибута.
+    /// </summary>
+    public MetaAttribute MetaAttribute { get; private set; } = default!;
+
+    private CellValue(
+        CellValueId id,
+        DataRecordId dataRecordId,
+        MetaAttributeId metaAttributeId,
+        string? textValue) : base(id)
     {
-        Id = id ?? Guid.NewGuid();
         DataRecordId = dataRecordId;
         MetaAttributeId = metaAttributeId;
         TextValue = textValue;
     }
 
-    public static CellValue Create(Guid? id, Guid dataRecordId, Guid metaAttributeId, string? textValue)
+    /// <summary>
+    /// Создает новое значение ячейки.
+    /// </summary>
+    public static CellValue Create(
+        CellValueId? id,
+        DataRecordId dataRecordId,
+        MetaAttributeId metaAttributeId,
+        string? textValue,
+        IdentityUserId creatorId)
     {
-        return new(id, dataRecordId, metaAttributeId, textValue);
+        var cell = new CellValue(id ?? CellValueId.New(), dataRecordId, metaAttributeId, textValue);
+        cell.SetCreated(creatorId, DateTimeOffset.UtcNow);
+        return cell;
     }
 
     /// <summary>
-    /// Обновить содержимое ячейки (переименовано в Update для единообразия)
+    /// Обновляет содержимое ячейки.
     /// </summary>
-    public void Update(string? textValue)
+    public void Update(string? textValue, IdentityUserId updaterId)
     {
         TextValue = textValue;
+        SetUpdated(updaterId, DateTimeOffset.UtcNow);
     }
 }

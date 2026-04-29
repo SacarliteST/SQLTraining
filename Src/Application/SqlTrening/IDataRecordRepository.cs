@@ -1,5 +1,7 @@
-﻿using SqlPenitrator.Domain;
+﻿using SqlTraining.Application.Common;
+using SqlTraining.Domain;
+using SqlTraining.Domain.Identifiers;
 
-namespace SqlPenitrator.Application.SqlTrening;
+namespace SqlTraining.Application.SqlTrening;
 
-public interface IDataRecordRepository : IBaseRepository<DataRecord, Guid>;
+public interface IDataRecordRepository : IBaseRepository<DataRecord, DataRecordId>;

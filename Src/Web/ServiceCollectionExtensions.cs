@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace SqlPenitrator.Web;
+namespace SqlTraining.Web;
 
 /// <summary>
 /// Предоставляет методы расширения сервисов из слоя Web

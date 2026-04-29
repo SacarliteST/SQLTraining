@@ -1,4 +1,4 @@
-﻿namespace SqlPenitrator.IntegrationsTest.infrastructure;
+﻿namespace SqlTraining.IntegrationsTest.infrastructure;
 
 internal static class ConfigConstants
 {

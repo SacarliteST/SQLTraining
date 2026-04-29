@@ -1,20 +1,56 @@
-﻿namespace SqlPenitrator.Domain;
+﻿using SqlTraining.Domain.Common;
+using SqlTraining.Domain.Identifiers;
 
-public sealed class MetaRelationship
+namespace SqlTraining.Domain;
+
+/// <summary>
+/// Описание связи (Foreign Key) между двумя атрибутами мета-таблиц.
+/// </summary>
+public sealed class MetaRelationship : AuditableEntity<MetaRelationshipId, IdentityUserId>
 {
-    public Guid Id { get; private set; }
-    public string RelationshipName { get; private set; } = string.Empty;
-    public Guid SourceAttributeId { get; private set; }
-    public Guid TargetAttributeId { get; private set; }
+    /// <summary>
+    /// Системное имя связи (имя внешнего ключа).
+    /// </summary>
+    public string RelationshipName { get; private set; }
+
+    /// <summary>
+    /// Идентификатор исходного атрибута (где будет храниться внешний ключ).
+    /// </summary>
+    public MetaAttributeId SourceAttributeId { get; private set; }
+
+    /// <summary>
+    /// Идентификатор целевого атрибута (на который ссылается ключ).
+    /// </summary>
+    public MetaAttributeId TargetAttributeId { get; private set; }
+
+    /// <summary>
+    /// Правило поведения при удалении целевой записи (например, CASCADE, SET NULL).
+    /// </summary>
     public string? DeleteRule { get; private set; }
+
+    /// <summary>
+    /// Правило поведения при обновлении целевой записи (например, CASCADE, RESTRICT).
+    /// </summary>
     public string? UpdateRule { get; private set; }
 
-    public MetaAttribute SourceAttribute { get; private set; } = null!;
-    public MetaAttribute TargetAttribute { get; private set; } = null!;
+    /// <summary>
+    /// Навигационное свойство исходного атрибута.
+    /// </summary>
+    public MetaAttribute SourceAttribute { get; private set; } = default!;
 
-    private MetaRelationship(Guid? id, string relationshipName, Guid sourceAttributeId, Guid targetAttributeId, string? deleteRule, string? updateRule)
+    /// <summary>
+    /// Навигационное свойство целевого атрибута.
+    /// </summary>
+    public MetaAttribute TargetAttribute { get; private set; } = default!;
+
+    private MetaRelationship(
+        MetaRelationshipId id,
+        string relationshipName,
+        MetaAttributeId sourceAttributeId,
+        MetaAttributeId targetAttributeId,
+        string? deleteRule,
+        string? updateRule) : base(id)
     {
-        Id = id ?? Guid.NewGuid();
         RelationshipName = relationshipName;
         SourceAttributeId = sourceAttributeId;
         TargetAttributeId = targetAttributeId;
@@ -22,13 +58,43 @@ public sealed class MetaRelationship
         UpdateRule = updateRule;
     }
 
-    public static MetaRelationship Create(Guid? id, string relationshipName, Guid sourceAttributeId, Guid targetAttributeId, string? deleteRule, string? updateRule)
-        => new(id, relationshipName, sourceAttributeId, targetAttributeId, deleteRule, updateRule);
+    /// <summary>
+    /// Создает описание новой связи.
+    /// </summary>
+    public static MetaRelationship Create(
+        MetaRelationshipId? id,
+        string relationshipName,
+        MetaAttributeId sourceAttributeId,
+        MetaAttributeId targetAttributeId,
+        string? deleteRule,
+        string? updateRule,
+        IdentityUserId creatorId)
+    {
+        var relationship = new MetaRelationship(
+            id ?? MetaRelationshipId.New(),
+            relationshipName,
+            sourceAttributeId,
+            targetAttributeId,
+            deleteRule,
+            updateRule);
 
-    public void Update(string relationshipName, string? deleteRule, string? updateRule)
+        relationship.SetCreated(creatorId, DateTimeOffset.UtcNow);
+        return relationship;
+    }
+
+    /// <summary>
+    /// Обновляет параметры связи.
+    /// </summary>
+    public void Update(
+        string relationshipName,
+        string? deleteRule,
+        string? updateRule,
+        IdentityUserId updaterId)
     {
         RelationshipName = relationshipName;
         DeleteRule = deleteRule;
         UpdateRule = updateRule;
+
+        SetUpdated(updaterId, DateTimeOffset.UtcNow);
     }
 }

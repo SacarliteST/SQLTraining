@@ -1,4 +1,4 @@
-﻿namespace SqlPenitrator.Client;
+﻿namespace SqlTraining.Client;
 
 /// <summary>
 /// Ошибка при получении данных от сервера, не соответствующих ожидаемому формату

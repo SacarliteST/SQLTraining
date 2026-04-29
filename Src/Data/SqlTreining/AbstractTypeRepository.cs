@@ -1,9 +1,9 @@
-﻿using SqlPenitrator.Application.SqlTrening;
-using SqlPenitrator.Data.Core;
-using SqlPenitrator.Data.Template;
-using SqlPenitrator.Domain;
+﻿using SqlTraining.Application.SqlTrening;
+using SqlTraining.Data.Core;
+using SqlTraining.Domain;
+using SqlTraining.Domain.Identifiers;
 
-namespace SqlPenitrator.Data.SqlTreining;
+namespace SqlTraining.Data.SqlTreining;
 
 internal sealed class AbstractTypeRepository(SqlTrainingDbContext databaseContext)
-    : RepositoryBase<AbstractType, Guid>(databaseContext), IAbstractTypeRepository { }
+    : RepositoryBase<SqlTrainingDbContext,AbstractType, AbstractTypeId>(databaseContext),IAbstractTypeRepository { }

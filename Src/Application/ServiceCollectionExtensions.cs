@@ -1,19 +1,42 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using SqlPenitrator.Application.Services;
-using SqlPenitrator.Application.Services.Interface;
+using SqlTraining.Application.Features.DataBaseSpecification;
+using SqlTraining.Application.Features.DataBaseSpecification.Interfaces;
+using SqlTraining.Application.Features.Queries;
+using SqlTraining.Application.Features.Queries.Interfaces;
+using SqlTraining.Application.Features.Tasks;
+using SqlTraining.Application.Features.Tasks.Interface;
 
-namespace SqlPenitrator.Application;
+namespace SqlTraining.Application;
 
 /// <summary>
-/// Регистрирует сервисы
+/// Класс расширений для регистрации зависимостей слоя Application.
 /// </summary>
 public static class ServiceCollectionExtensions
 {
     /// <summary>
-    /// Добавляет методы расширения для регистрации сущностей слоя Application
+    /// Добавляет все основные сервисы бизнес-логики (Application Layer) в контейнер DI.
     /// </summary>
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        return services.AddTransient<ITemplateService, TemplateService>();
+        services.AddScoped<ISqlTaskService, SqlTaskService>();
+        services.AddScoped<ITopicService, TopicService>();
+        services.AddScoped<ITargetDbService, TargetDbService>();
+
+        services.AddScoped<ISqlQueryService, SqlQueryService>();
+        services.AddScoped<IAttemptService, AttemptService>();
+
+        services.AddScoped<IMetaTableService, MetaTableService>();
+        services.AddScoped<IMetaAttributeService, MetaAttributeService>();
+        services.AddScoped<IMetaRelationshipService, MetaRelationshipService>();
+        services.AddScoped<IDataRecordService, DataRecordService>();
+        services.AddScoped<ICellValueService, CellValueService>();
+
+        services.AddScoped<IDbmsDictionaryService, DbmsDictionaryService>();
+        services.AddScoped<IAbstractTypeService, AbstractTypeService>();
+        services.AddScoped<IPhysicalTypeService, PhysicalTypeService>();
+        services.AddScoped<IParameterDefinitionService, ParameterDefinitionService>();
+        services.AddScoped<IAttributeParameterValueService, AttributeParameterValueService>();
+
+        return services;
     }
 }

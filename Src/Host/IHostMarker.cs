@@ -1,4 +1,4 @@
-﻿namespace SqlPenitrator.Host;
+﻿namespace SqlTraining.Host;
 
 /// <summary>
 /// Маркер на сборку Host

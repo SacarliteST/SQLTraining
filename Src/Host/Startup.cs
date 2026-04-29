@@ -1,8 +1,10 @@
-﻿using SqlPenitrator.Application;
-using SqlPenitrator.Data;
-using SqlPenitrator.Web;
+﻿using FluentValidation;
+using FluentValidation.AspNetCore;
+using SqlTraining.Application;
+using SqlTraining.Data;
+using SqlTraining.Web;
 
-namespace SqlPenitrator.Host;
+namespace SqlTraining.Host;
 
 internal static class Startup
 {
@@ -15,6 +17,9 @@ internal static class Startup
         services.AddApplication();
         services.AddData(builder.Configuration);
         services.AddTemplateControllers();
+        services.AddFluentValidationAutoValidation();
+        services.AddFluentValidationClientsideAdapters();
+        services.AddValidatorsFromAssemblyContaining<IWebMarkerInterface>();
     }
 
     public static ILogger CreateLogger()

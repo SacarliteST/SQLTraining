@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <CommonPrefix>SqlPenitrator</CommonPrefix>
+    <CommonPrefix>SqlTraining</CommonPrefix>
     <AssemblyName>$(CommonPrefix).$(MSBuildProjectName)</AssemblyName>
     <RootNamespace>$(CommonPrefix).$(MSBuildProjectName)</RootNamespace>
 

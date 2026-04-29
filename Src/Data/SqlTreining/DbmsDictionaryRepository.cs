@@ -1,9 +1,9 @@
-﻿using SqlPenitrator.Application.SqlTrening;
-using SqlPenitrator.Data.Core;
-using SqlPenitrator.Data.Template;
-using SqlPenitrator.Domain;
+﻿using SqlTraining.Application.SqlTrening;
+using SqlTraining.Data.Core;
+using SqlTraining.Domain;
+using SqlTraining.Domain.Identifiers;
 
-namespace SqlPenitrator.Data.SqlTreining;
+namespace SqlTraining.Data.SqlTreining;
 
 internal sealed class DbmsDictionaryRepository(SqlTrainingDbContext databaseContext)
-    : RepositoryBase<DbmsDictionary, Guid>(databaseContext), IDbmsDictionaryRepository { }
+    : RepositoryBase<SqlTrainingDbContext,DbmsDictionary, DbmsDictionaryId>(databaseContext), IDbmsDictionaryRepository { }

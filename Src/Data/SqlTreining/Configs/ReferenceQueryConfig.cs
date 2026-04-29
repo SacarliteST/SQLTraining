@@ -1,12 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using SqlPenitrator.Domain;
+using SqlTraining.Domain;
 
-namespace SqlPenitrator.Data.Template;
+namespace SqlTraining.Data.SqlTreining.Configs;
 
-internal sealed class ReferenceQueryConfig : IEntityTypeConfiguration<ReferenceQuery>
+internal sealed class ReferenceQueryConfig : IEntityTypeConfiguration<SqlQuery>
 {
-    public void Configure(EntityTypeBuilder<ReferenceQuery> builder)
+    public void Configure(EntityTypeBuilder<SqlQuery> builder)
     {
         builder.ToTable("Reference_Query");
         builder.HasKey(x => x.Id);

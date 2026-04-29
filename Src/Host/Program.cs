@@ -1,6 +1,6 @@
-﻿using SqlPenitrator.Data.Core.Migrations;
+﻿using SqlTraining.Data.Core.Migrations;
 
-namespace SqlPenitrator.Host;
+namespace SqlTraining.Host;
 internal sealed class Program
 {
     public static async Task Main(string[] args)

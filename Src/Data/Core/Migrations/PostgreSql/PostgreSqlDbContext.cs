@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using SqlPenitrator.Data.Core.Configurations;
+using SqlTraining.Data.Core.Configurations;
 
-namespace SqlPenitrator.Data.Core.Migrations.PostgreSql;
+namespace SqlTraining.Data.Core.Migrations.PostgreSql;
 
 internal sealed class PostgreSqlDbContext : SqlTrainingDbContext
 {

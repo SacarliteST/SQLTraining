@@ -1,33 +1,64 @@
-﻿namespace SqlPenitrator.Domain;
+﻿using SqlTraining.Domain.Common;
+using SqlTraining.Domain.Identifiers;
 
-public sealed class DbmsDictionary
+namespace SqlTraining.Domain;
+
+/// <summary>
+/// Справочник поддерживаемых Систем Управления Базами Данных (СУБД).
+/// </summary>
+public sealed class DbmsDictionary : AuditableEntity<DbmsDictionaryId, IdentityUserId>
 {
-    public Guid Id { get; private set; }
-    public string DbmsName { get; private set; } = string.Empty;
-    public string DbmsSystemName { get; private set; } = string.Empty;
+    /// <summary>
+    /// Человекочитаемое наименование СУБД (например, "PostgreSQL 14").
+    /// </summary>
+    public string DbmsName { get; private set; }
+
+    /// <summary>
+    /// Системное наименование СУБД для внутренней логики (например, "postgresql").
+    /// </summary>
+    public string DbmsSystemName { get; private set; }
 
     private readonly List<PhysicalType> physicalTypes = [];
+
+    /// <summary>
+    /// Физические типы данных, доступные в данной СУБД.
+    /// </summary>
     public IReadOnlyCollection<PhysicalType> PhysicalTypes => physicalTypes.AsReadOnly();
 
     private readonly List<TypeMapping> typeMappings = [];
+
+    /// <summary>
+    /// Маппинги абстрактных типов на физические для данной СУБД.
+    /// </summary>
     public IReadOnlyCollection<TypeMapping> TypeMappings => typeMappings.AsReadOnly();
 
-    private DbmsDictionary(Guid? id, string dbmsName, string dbmsSystemName)
+    private DbmsDictionary(DbmsDictionaryId id, string dbmsName, string dbmsSystemName) : base(id)
     {
-        Id = id ?? Guid.NewGuid();
         DbmsName = dbmsName;
         DbmsSystemName = dbmsSystemName;
     }
 
-    public static DbmsDictionary Create(Guid? id, string dbmsName, string dbmsSystemName)
-        => new(id, dbmsName, dbmsSystemName);
+    /// <summary>
+    /// Создает новую запись в справочнике СУБД.
+    /// </summary>
+    public static DbmsDictionary Create(
+        DbmsDictionaryId? id,
+        string dbmsName,
+        string dbmsSystemName,
+        IdentityUserId creatorId)
+    {
+        var dbms = new DbmsDictionary(id ?? DbmsDictionaryId.New(), dbmsName, dbmsSystemName);
+        dbms.SetCreated(creatorId, DateTimeOffset.UtcNow);
+        return dbms;
+    }
 
     /// <summary>
-    /// Обновить данные СУБД
+    /// Обновляет данные СУБД.
     /// </summary>
-    public void Update(string dbmsName, string dbmsSystemName)
+    public void Update(string dbmsName, string dbmsSystemName, IdentityUserId updaterId)
     {
         DbmsName = dbmsName;
         DbmsSystemName = dbmsSystemName;
+        SetUpdated(updaterId, DateTimeOffset.UtcNow);
     }
 }

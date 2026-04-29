@@ -2,11 +2,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using SqlPenitrator.Data.Core.Configurations;
-using SqlPenitrator.Data.Core.Migrations.PostgreSql;
-using SqlPenitrator.Data.Core.Migrations.SqlLite;
+using SqlTraining.Data.Core.Configurations;
+using SqlTraining.Data.Core.Migrations.PostgreSql;
+using SqlTraining.Data.Core.Migrations.SqlLite;
 
-namespace SqlPenitrator.Data.Core.Migrations;
+namespace SqlTraining.Data.Core.Migrations;
 
 internal sealed class DatabaseMigrationManager : IMigrationManager
 {

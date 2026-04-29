@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using SqlPenitrator.Domain;
+using SqlTraining.Domain;
 
-namespace SqlPenitrator.Data.Template;
+namespace SqlTraining.Data.SqlTreining.Configs;
 
 internal sealed class MetaTableConfig : IEntityTypeConfiguration<MetaTable>
 {
