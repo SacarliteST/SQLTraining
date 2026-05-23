@@ -9,37 +9,53 @@ namespace SqlTraining.Web.DbmsDictionaries;
 /// </summary>
 internal static class DbmsDictionaryMapperExtensions
 {
-    /// <summary>
-    /// Конвертирует DTO из Application-слоя в Response для API.
-    /// </summary>
     public static DbmsDictionaryResponse ToResponse(this DbmsDictionaryDto dto)
     {
         return new DbmsDictionaryResponse
         {
             Id = dto.Id,
             DbmsName = dto.DbmsName,
-            DbmsSystemName = dto.DbmsSystemName
+            DbmsSystemName = dto.DbmsSystemName,
+            DockerImage = dto.DockerImage,
+            DefaultPort = dto.DefaultPort,
+            DefaultDatabase = dto.DefaultDatabase,
+            DefaultUsername = dto.DefaultUsername,
+            DefaultPassword = dto.DefaultPassword
         };
     }
 
-    /// <summary>
-    /// Конвертирует Request из API в команду создания для Application-слоя.
-    /// </summary>
     public static CreateDbmsDictionaryCommand ToCreateCommand(this CreateDbmsDictionaryRequest request)
     {
         return new CreateDbmsDictionaryCommand(
-            DbmsName: request.DbmsName,
-            DbmsSystemName: request.DbmsSystemName);
+            DbmsName: request.DbmsName!,
+            DbmsSystemName:  request.DbmsSystemName!,
+            DockerImage: request.DockerImage!,
+            DefaultPort: int.Parse(request.DefaultPort!),
+            EnvUserKey: request.EnvUserKey!,
+            EnvPasswordKey: request.EnvPasswordKey!,
+            EnvDatabaseKey: request.EnvDatabaseKey!,
+            ExtraEnvConfig: request.ExtraEnvConfig,
+            DefaultDatabase: request.DefaultDatabase!,
+            DefaultUsername: request.DefaultUsername!,
+            DefaultPassword: request.DefaultPassword!
+        );
     }
 
-    /// <summary>
-    /// Конвертирует Request из API в команду обновления для Application-слоя.
-    /// </summary>
     public static UpdateDbmsDictionaryCommand ToUpdateCommand(this UpdateDbmsDictionaryRequest request, string id)
     {
         return new UpdateDbmsDictionaryCommand(
             Id: id,
-            DbmsName: request.DbmsName,
-            DbmsSystemName: request.DbmsSystemName);
+            DbmsName: request.DbmsName!,
+            DbmsSystemName: request.DbmsSystemName!,
+            DockerImage: request.DockerImage!,
+            DefaultPort: int.Parse(request.DefaultPort!),
+            EnvUserKey: request.EnvUserKey!,
+            EnvPasswordKey: request.EnvPasswordKey!,
+            EnvDatabaseKey: request.EnvDatabaseKey!,
+            ExtraEnvConfig: request.ExtraEnvConfig,
+            DefaultDatabase: request.DefaultDatabase!,
+            DefaultUsername: request.DefaultUsername!,
+            DefaultPassword: request.DefaultPassword!
+        );
     }
 }

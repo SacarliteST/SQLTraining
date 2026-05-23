@@ -32,7 +32,6 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ICellValueService, CellValueService>();
 
         services.AddScoped<IDbmsDictionaryService, DbmsDictionaryService>();
-        services.AddScoped<IAbstractTypeService, AbstractTypeService>();
         services.AddScoped<IPhysicalTypeService, PhysicalTypeService>();
         services.AddScoped<IParameterDefinitionService, ParameterDefinitionService>();
         services.AddScoped<IAttributeParameterValueService, AttributeParameterValueService>();

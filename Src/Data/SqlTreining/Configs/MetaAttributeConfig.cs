@@ -12,6 +12,6 @@ internal sealed class MetaAttributeConfig : IEntityTypeConfiguration<MetaAttribu
         builder.HasKey(x => x.Id);
         builder.Property(x => x.AttributeName).IsRequired().HasMaxLength(128);
         builder.HasOne(x => x.MetaTable).WithMany(t => t.Attributes).HasForeignKey(x => x.MetaTableId).OnDelete(DeleteBehavior.Cascade);
-        builder.HasOne(x => x.AbstractType).WithMany().HasForeignKey(x => x.AbstractTypeId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.PhysicalTypeId).WithMany().HasForeignKey(x => x.PhysicalTypeId).OnDelete(DeleteBehavior.Restrict);
     }
 }

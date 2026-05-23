@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.Options;
-using SqlTraining.Client.AbstractType;
 using SqlTraining.Client.Attempt;
 using SqlTraining.Client.AttributeParameterValue;
 using SqlTraining.Client.CellValue;
@@ -23,11 +22,6 @@ namespace SqlTraining.Client;
 /// </summary>
 public sealed class SqlTrainingApiClient
 {
-    /// <summary>
-    /// Клиент для работы с абстрактными типами данных.
-    /// </summary>
-    public IAbstractTypeClient AbstractTypes { get; }
-
     /// <summary>
     /// Клиент для взаимодействия с API попыток выполнения SQL-заданий.
     /// </summary>
@@ -102,7 +96,6 @@ public sealed class SqlTrainingApiClient
     /// Инициализирует единый API клиент через внедрение зависимостей.
     /// </summary>
     public SqlTrainingApiClient(
-        IAbstractTypeClient abstractTypes,
         IAttemptClient attempts,
         IAttributeParameterValueClient attributeParameterValues,
         ICellValueClient cellValues,
@@ -118,7 +111,6 @@ public sealed class SqlTrainingApiClient
         ITargetDbClient targetDbs,
         ITopicClient topics)
     {
-        AbstractTypes = abstractTypes;
         Attempts = attempts;
         AttributeParameterValues = attributeParameterValues;
         CellValues = cellValues;

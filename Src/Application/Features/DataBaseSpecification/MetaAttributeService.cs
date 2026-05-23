@@ -32,7 +32,7 @@ internal sealed class MetaAttributeService : BaseCrudService<MetaAttribute, Meta
 
     /// <inheritdoc />
     protected override MetaAttributeDto MapToDto(MetaAttribute entity) => new(
-        entity.Id.Value, entity.MetaTableId.Value, entity.AbstractTypeId.Value,
+        entity.Id.Value, entity.MetaTableId.Value, entity.PhysicalTypeId.Value,
         entity.AttributeName, entity.IsPrimaryKey, entity.IsRequired, entity.SortOrder);
 
     /// <inheritdoc />
@@ -41,7 +41,7 @@ internal sealed class MetaAttributeService : BaseCrudService<MetaAttribute, Meta
         var entity = MetaAttribute.Create(
             id: null,
             metaTableId: MetaTableId.Parse(command.MetaTableId),
-            abstractTypeId: AbstractTypeId.Parse(command.AbstractTypeId),
+            physicalTypeId: PhysicalTypeId.Parse(command.PhysicalTypeId),
             attributeName: command.AttributeName,
             isPrimaryKey: command.IsPrimaryKey,
             isRequired: command.IsRequired,

@@ -4,4 +4,9 @@ using SqlTraining.Domain.Identifiers;
 
 namespace SqlTraining.Application.SqlTrening;
 
-public interface IPhysicalTypeRepository : IBaseRepository<PhysicalType, PhysicalTypeId> { }
+public interface IPhysicalTypeRepository : IBaseRepository<PhysicalType, PhysicalTypeId>
+{
+    Task<IReadOnlyList<PhysicalType>> GetByIdsWithParametersAsync(
+        IEnumerable<PhysicalTypeId> ids,
+        CancellationToken cancellationToken = default);
+}

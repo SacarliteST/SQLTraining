@@ -1,22 +1,28 @@
-﻿using SqlTraining.Domain.Common;
+﻿// Domain/DbmsDictionary.cs
+
+using SqlTraining.Domain;
+using SqlTraining.Domain.Common;
 using SqlTraining.Domain.Identifiers;
 
-namespace SqlTraining.Domain;
-
-/// <summary>
-/// Справочник поддерживаемых Систем Управления Базами Данных (СУБД).
-/// </summary>
 public sealed class DbmsDictionary : AuditableEntity<DbmsDictionaryId, IdentityUserId>
 {
-    /// <summary>
-    /// Человекочитаемое наименование СУБД (например, "PostgreSQL 14").
-    /// </summary>
     public string DbmsName { get; private set; }
-
-    /// <summary>
-    /// Системное наименование СУБД для внутренней логики (например, "postgresql").
-    /// </summary>
     public string DbmsSystemName { get; private set; }
+
+    // Docker-конфигурация
+    public string DockerImage { get; private set; }
+    public int DefaultPort { get; private set; }
+
+    // Ключи переменных окружения (например, "POSTGRES_USER" или "MYSQL_ROOT_PASSWORD")
+    public string EnvUserKey { get; private set; }
+    public string EnvPasswordKey { get; private set; }
+    public string EnvDatabaseKey { get; private set; }
+    public string? ExtraEnvConfig { get; private set; } // Формат "KEY1=VAL1;KEY2=VAL2"
+
+    // Дефолтные значения для инициализации (креды)
+    public string DefaultDatabase { get; private set; }
+    public string DefaultUsername { get; private set; }
+    public string DefaultPassword { get; private set; }
 
     private readonly List<PhysicalType> physicalTypes = [];
 
@@ -25,40 +31,84 @@ public sealed class DbmsDictionary : AuditableEntity<DbmsDictionaryId, IdentityU
     /// </summary>
     public IReadOnlyCollection<PhysicalType> PhysicalTypes => physicalTypes.AsReadOnly();
 
-    private readonly List<TypeMapping> typeMappings = [];
-
-    /// <summary>
-    /// Маппинги абстрактных типов на физические для данной СУБД.
-    /// </summary>
-    public IReadOnlyCollection<TypeMapping> TypeMappings => typeMappings.AsReadOnly();
-
-    private DbmsDictionary(DbmsDictionaryId id, string dbmsName, string dbmsSystemName) : base(id)
+    private DbmsDictionary(
+        DbmsDictionaryId id,
+        string dbmsName,
+        string dbmsSystemName,
+        string dockerImage,
+        int defaultPort,
+        string envUserKey,
+        string envPasswordKey,
+        string envDatabaseKey,
+        string? extraEnvConfig,
+        string defaultDatabase,
+        string defaultUsername,
+        string defaultPassword) : base(id)
     {
         DbmsName = dbmsName;
         DbmsSystemName = dbmsSystemName;
+        DockerImage = dockerImage;
+        DefaultPort = defaultPort;
+        EnvUserKey = envUserKey;
+        EnvPasswordKey = envPasswordKey;
+        EnvDatabaseKey = envDatabaseKey;
+        ExtraEnvConfig = extraEnvConfig;
+        DefaultDatabase = defaultDatabase;
+        DefaultUsername = defaultUsername;
+        DefaultPassword = defaultPassword;
     }
 
-    /// <summary>
-    /// Создает новую запись в справочнике СУБД.
-    /// </summary>
     public static DbmsDictionary Create(
         DbmsDictionaryId? id,
         string dbmsName,
         string dbmsSystemName,
+        string dockerImage,
+        int defaultPort,
+        string envUserKey,
+        string envPasswordKey,
+        string envDatabaseKey,
+        string? extraEnvConfig,
+        string defaultDatabase,
+        string defaultUsername,
+        string defaultPassword,
         IdentityUserId creatorId)
     {
-        var dbms = new DbmsDictionary(id ?? DbmsDictionaryId.New(), dbmsName, dbmsSystemName);
+        var dbms = new DbmsDictionary(
+            id ?? DbmsDictionaryId.New(),
+            dbmsName, dbmsSystemName, dockerImage, defaultPort,
+            envUserKey, envPasswordKey, envDatabaseKey, extraEnvConfig,
+            defaultDatabase, defaultUsername, defaultPassword);
+
         dbms.SetCreated(creatorId, DateTimeOffset.UtcNow);
         return dbms;
     }
 
-    /// <summary>
-    /// Обновляет данные СУБД.
-    /// </summary>
-    public void Update(string dbmsName, string dbmsSystemName, IdentityUserId updaterId)
+    public void Update(
+        string dbmsName,
+        string dbmsSystemName,
+        string dockerImage,
+        int defaultPort,
+        string envUserKey,
+        string envPasswordKey,
+        string envDatabaseKey,
+        string? extraEnvConfig,
+        string defaultDatabase,
+        string defaultUsername,
+        string defaultPassword,
+        IdentityUserId updaterId)
     {
         DbmsName = dbmsName;
         DbmsSystemName = dbmsSystemName;
+        DockerImage = dockerImage;
+        DefaultPort = defaultPort;
+        EnvUserKey = envUserKey;
+        EnvPasswordKey = envPasswordKey;
+        EnvDatabaseKey = envDatabaseKey;
+        ExtraEnvConfig = extraEnvConfig;
+        DefaultDatabase = defaultDatabase;
+        DefaultUsername = defaultUsername;
+        DefaultPassword = defaultPassword;
+
         SetUpdated(updaterId, DateTimeOffset.UtcNow);
     }
 }

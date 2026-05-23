@@ -14,9 +14,9 @@ public sealed class MetaAttribute : AuditableEntity<MetaAttributeId, IdentityUse
     public MetaTableId MetaTableId { get; private set; }
 
     /// <summary>
-    /// Идентификатор абстрактного типа данных колонки.
+    /// Идентификатор типа данных колонки.
     /// </summary>
-    public AbstractTypeId AbstractTypeId { get; private set; }
+    public PhysicalTypeId PhysicalTypeId { get; private set; }
 
     /// <summary>
     /// Наименование колонки в базе данных.
@@ -44,9 +44,9 @@ public sealed class MetaAttribute : AuditableEntity<MetaAttributeId, IdentityUse
     public MetaTable MetaTable { get; private set; } = default!;
 
     /// <summary>
-    /// Навигационное свойство абстрактного типа.
+    /// Навигационное свойство типа данных.
     /// </summary>
-    public AbstractType AbstractType { get; private set; } = default!;
+    public PhysicalType PhysicalType { get; private set; } = default!;
 
     private readonly List<CellValue> cellValues = [];
 
@@ -58,14 +58,14 @@ public sealed class MetaAttribute : AuditableEntity<MetaAttributeId, IdentityUse
     private MetaAttribute(
         MetaAttributeId id,
         MetaTableId metaTableId,
-        AbstractTypeId abstractTypeId,
+        PhysicalTypeId physicalTypeId,
         string attributeName,
         bool isPrimaryKey,
         bool isRequired,
         short sortOrder) : base(id)
     {
         MetaTableId = metaTableId;
-        AbstractTypeId = abstractTypeId;
+        PhysicalTypeId = physicalTypeId;
         AttributeName = attributeName;
         IsPrimaryKey = isPrimaryKey;
         IsRequired = isRequired;
@@ -78,7 +78,7 @@ public sealed class MetaAttribute : AuditableEntity<MetaAttributeId, IdentityUse
     public static MetaAttribute Create(
         MetaAttributeId? id,
         MetaTableId metaTableId,
-        AbstractTypeId abstractTypeId,
+        PhysicalTypeId physicalTypeId,
         string attributeName,
         bool isPrimaryKey,
         bool isRequired,
@@ -88,7 +88,7 @@ public sealed class MetaAttribute : AuditableEntity<MetaAttributeId, IdentityUse
         var attribute = new MetaAttribute(
             id ?? MetaAttributeId.New(),
             metaTableId,
-            abstractTypeId,
+            physicalTypeId,
             attributeName,
             isPrimaryKey,
             isRequired,

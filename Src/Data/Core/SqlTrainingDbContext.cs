@@ -17,9 +17,7 @@ internal class SqlTrainingDbContext : DbContext
 
     // Блок 1
     public DbSet<DbmsDictionary> DbmsDictionaries => Set<DbmsDictionary>();
-    public DbSet<AbstractType> AbstractTypes => Set<AbstractType>();
     public DbSet<PhysicalType> PhysicalTypes => Set<PhysicalType>();
-    public DbSet<TypeMapping> TypeMappings => Set<TypeMapping>();
     public DbSet<ParameterDefinition> ParameterDefinitions => Set<ParameterDefinition>();
 
     // Блок 2

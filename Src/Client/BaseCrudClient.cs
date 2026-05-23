@@ -19,6 +19,7 @@ internal abstract class BaseCrudClient<TResponse, TCreateRequest, TUpdateRequest
     protected BaseCrudClient(HttpClient httpClient, Uri baseUri)
     {
         HttpClient = httpClient;
+        HttpClient.Timeout = TimeSpan.FromMinutes(5);
         BaseUri = baseUri;
     }
 

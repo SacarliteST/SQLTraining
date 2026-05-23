@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using SqlTraining.Client.AbstractType;
 using SqlTraining.Client.Attempt;
 using SqlTraining.Client.AttributeParameterValue;
 using SqlTraining.Client.CellValue;
@@ -39,7 +38,6 @@ public static class ServiceCollectionExtensions
         services.AddTransient<ErrorDelegatingHandler>();
 
         // Массовая регистрация всех клиентов с перехватом ошибок
-        services.AddHttpClient<IAbstractTypeClient, AbstractTypeClient>().AddHttpMessageHandler<ErrorDelegatingHandler>();
         services.AddHttpClient<IAttemptClient, AttemptClient>().AddHttpMessageHandler<ErrorDelegatingHandler>();
         services.AddHttpClient<IAttributeParameterValueClient, AttributeParameterValueClient>().AddHttpMessageHandler<ErrorDelegatingHandler>();
         services.AddHttpClient<ICellValueClient, CellValueClient>().AddHttpMessageHandler<ErrorDelegatingHandler>();

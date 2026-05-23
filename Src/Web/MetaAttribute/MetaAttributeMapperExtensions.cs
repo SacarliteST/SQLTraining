@@ -33,7 +33,7 @@ internal static class MetaAttributeMapperExtensions
     {
         return new CreateMetaAttributeCommand(
             MetaTableId: request.MetaTableId,
-            AbstractTypeId: request.AbstractTypeId,
+            PhysicalTypeId: request.AbstractTypeId,
             AttributeName: request.AttributeName,
             IsPrimaryKey: request.IsPrimaryKey,
             IsRequired: request.IsRequired,

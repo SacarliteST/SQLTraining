@@ -10,6 +10,12 @@ internal sealed class PostgreSqlDbContext : SqlTrainingDbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
+        if (Microsoft.EntityFrameworkCore.EF.IsDesignTime)
+        {
+            base.OnConfiguring(optionsBuilder);
+            return;
+        }
+
         if (Options.ConnectionString is null)
         {
             throw new InvalidOperationException("Не задана строка подключения к базе данных");

@@ -1,5 +1,4 @@
 ﻿using AutoFixture;
-using SqlTraining.Contracts.AbstractType;
 using SqlTraining.Contracts.Attempt;
 using SqlTraining.Contracts.AttributeParameterValue;
 using SqlTraining.Contracts.DbmsDictionary;
@@ -19,21 +18,23 @@ public static class DataGenerator
 {
     private static readonly IFixture AutoFixture = new Fixture();
 
-    public static CreateOrUpdateAbstractTypeRequest GenerateValidCreateOrUpdateAbstractTypeRequest()
-    {
-        return new CreateOrUpdateAbstractTypeRequest
-        {
-            TypeName = string.Join("", AutoFixture.CreateMany<char>(20))
-        };
-    }
 
    public static CreateDbmsDictionaryRequest GenerateValidCreateDbmsDictionaryRequest()
     {
-        return new CreateDbmsDictionaryRequest
+        return new  CreateDbmsDictionaryRequest
         {
-            DbmsName = "PostgreSQL " + AutoFixture.Create<int>(),
-            DbmsSystemName = AutoFixture.Create<string>()
+            DbmsName = "Postgres Test",
+            DbmsSystemName = "postgresql",
+            DockerImage = "postgres:15-alpine",
+            DefaultPort = "5432",
+            EnvUserKey = "POSTGRES_USER",
+            EnvPasswordKey = "POSTGRES_PASSWORD",
+            EnvDatabaseKey = "POSTGRES_DB",
+            DefaultDatabase = "test_db",
+            DefaultUsername = "admin",
+            DefaultPassword = "password"
         };
+
     }
 
     public static CreateTargetDbRequest GenerateValidCreateTargetDbRequest(string dbmsId)

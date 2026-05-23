@@ -5,13 +5,15 @@
 /// </summary>
 public sealed class UpdateDbmsDictionaryRequest
 {
-    /// <summary>
-    /// Человекочитаемое наименование СУБД (например, "PostgreSQL 14").
-    /// </summary>
-    public string DbmsName { get; set; } = string.Empty;
-
-    /// <summary>
-    /// Системное наименование СУБД для внутренней логики (например, "postgresql").
-    /// </summary>
-    public string DbmsSystemName { get; set; } = string.Empty;
+    public string? DbmsName { get; set; }
+    public string? DbmsSystemName { get; set; }
+    public string? DockerImage { get; set; }
+    public string? DefaultPort { get; set; }
+    public string? EnvUserKey { get; set; }
+    public string? EnvPasswordKey { get; set; }
+    public string? EnvDatabaseKey { get; set; }
+    public string? ExtraEnvConfig { get; set; }
+    public string? DefaultDatabase { get; set; }
+    public string? DefaultUsername { get; set; }
+    public string? DefaultPassword { get; set; }
 }

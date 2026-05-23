@@ -11,7 +11,7 @@ internal static class Startup
     public static void ConfigureServices(WebApplicationBuilder builder)
     {
         var services = builder.Services;
-
+        services.AddMemoryCache();
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen();
         services.AddApplication();

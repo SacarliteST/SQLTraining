@@ -27,9 +27,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IMigrationManager, DatabaseMigrationManager>();
 
         services.AddScoped<IDbmsDictionaryRepository, DbmsDictionaryRepository>();
-        services.AddScoped<IAbstractTypeRepository, AbstractTypeRepository>();
-        services.AddScoped<IPhysicalTypeRepository, PhysicalTypeRepository>();
-        services.AddScoped<ITypeMappingRepository, TypeMappingRepository>();
+         services.AddScoped<IPhysicalTypeRepository, PhysicalTypeRepository>();
         services.AddScoped<IParameterDefinitionRepository, ParameterDefinitionRepository>();
         services.AddScoped<IAttemptRepository, AttemptRepository>();
 

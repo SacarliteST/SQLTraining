@@ -1,30 +1,37 @@
 namespace SqlTraining.Application.Features.Schema.Commands;
+using System.Collections.Generic;
 
 public record CreateSchemaCommand(
     string SchemaName,
-    Guid DbmsId,
-    List<TableDefinition> Tables,
-    List<RelationshipDefinition> Relationships
+    string DbmsId,
+    IReadOnlyList<CreateTableCommand> Tables,
+    IReadOnlyList<CreateRelationshipCommand> Relationships,
+    bool IsValidationOnly
 );
 
-public record TableDefinition(
+public record CreateTableCommand(
     string TableName,
     string? Description,
-    List<AttributeDefinition> Attributes
+    IReadOnlyList<CreateAttributeCommand> Attributes
 );
 
-public record AttributeDefinition(
+public record CreateAttributeCommand(
     string TempId,
-    Guid AbstractTypeId,
+    string PhysicalTypeId,
     string AttributeName,
     bool IsPrimaryKey,
     bool IsRequired,
-    short SortOrder,
-    Dictionary<string, string> Parameters
+    int SortOrder,
+    IReadOnlyList<CreateAttributeParameterValueCommand> AttributeParameterValues
 );
 
-public record RelationshipDefinition(
+public record CreateAttributeParameterValueCommand(
+    string ParameterDefinitionId,
+    string ParameterValue
+);
+
+public record CreateRelationshipCommand(
     string RelationshipName,
-    Guid SourceAttributeId,
-    Guid TargetAttributeId
+    string SourceAttributeTempId,
+    string TargetAttributeTempId
 );

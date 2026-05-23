@@ -5,18 +5,12 @@
 /// </summary>
 public class DbmsDictionaryResponse
 {
-    /// <summary>
-    /// Уникальный строковый идентификатор записи СУБД.
-    /// </summary>
     public string Id { get; set; } = string.Empty;
-
-    /// <summary>
-    /// Человекочитаемое наименование СУБД.
-    /// </summary>
     public string DbmsName { get; set; } = string.Empty;
-
-    /// <summary>
-    /// Системное наименование СУБД.
-    /// </summary>
     public string DbmsSystemName { get; set; } = string.Empty;
+    public string DockerImage { get; set; } = string.Empty;
+    public int DefaultPort { get; set; }
+    public string DefaultDatabase { get; set; } = string.Empty;
+    public string DefaultUsername { get; set; } = string.Empty;
+    public string DefaultPassword { get; set; } = string.Empty;
 }
