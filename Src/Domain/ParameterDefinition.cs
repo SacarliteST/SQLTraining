@@ -1,29 +1,83 @@
-﻿namespace SqlPenitrator.Domain;
+﻿using SqlTraining.Domain.Common;
+using SqlTraining.Domain.Identifiers;
 
-public sealed class ParameterDefinition
+namespace SqlTraining.Domain;
+
+/// <summary>
+/// Определение параметра конфигурации для физического типа данных СУБД.
+/// </summary>
+public sealed class ParameterDefinition : AuditableEntity<ParameterDefinitionId, IdentityUserId>
 {
-    public Guid Id { get; private set; }
-    public Guid PhysicalTypeId { get; private set; }
-    public string ParameterKey { get; private set; } = String.Empty;
-    public string DisplayName { get; private set; } = String.Empty;
-    public string InputType { get; private set; } = String.Empty;
+    /// <summary>
+    /// Идентификатор физического типа данных, к которому относится параметр.
+    /// </summary>
+    public PhysicalTypeId PhysicalTypeId { get; private set; }
+
+    /// <summary>
+    /// Уникальный системный ключ параметра.
+    /// </summary>
+    public string ParameterKey { get; private set; }
+
+    /// <summary>
+    /// Отображаемое имя параметра для интерфейса.
+    /// </summary>
+    public string DisplayName { get; private set; }
+
+    /// <summary>
+    /// Тип ввода (например, text, number, select).
+    /// </summary>
+    public string InputType { get; private set; }
+
+    /// <summary>
+    /// Значение параметра по умолчанию.
+    /// </summary>
     public string? DefaultValue { get; private set; }
+
+    /// <summary>
+    /// Порядок сортировки параметра при отображении.
+    /// </summary>
     public short SortOrder { get; private set; }
-    public string SqlFragment { get; private set; } = String.Empty;
+
+    /// <summary>
+    /// SQL-фрагмент, который будет сгенерирован для этого параметра.
+    /// </summary>
+    public string SqlFragment { get; private set; }
+
+    /// <summary>
+    /// Флаг обязательности заполнения параметра.
+    /// </summary>
     public bool IsRequired { get; private set; }
+
+    /// <summary>
+    /// Префикс, добавляемый к значению при генерации SQL.
+    /// </summary>
     public string? ValuePrefix { get; private set; }
+
+    /// <summary>
+    /// Суффикс, добавляемый к значению при генерации SQL.
+    /// </summary>
     public string? ValueSuffix { get; private set; }
+
+    /// <summary>
+    /// Разделитель, если параметр поддерживает множественные значения.
+    /// </summary>
     public string? Separator { get; private set; }
 
-    // Navigation properties
-    public PhysicalType PhysicalType { get; private set; } = null!;
+    /// <summary>
+    /// Навигационное свойство физического типа данных.
+    /// </summary>
+    public PhysicalType PhysicalType { get; private set; } = default!;
 
     private readonly List<AttributeParameterValue> attributeParameterValues = [];
+
+    /// <summary>
+    /// Значения данного параметра, привязанные к конкретным атрибутам.
+    /// </summary>
     public IReadOnlyCollection<AttributeParameterValue> AttributeParameterValues => attributeParameterValues.AsReadOnly();
 
     private ParameterDefinition(
-        Guid? id,
-        Guid physicalTypeId,
+        ParameterDefinitionId id,
+        PhysicalTypeId physicalTypeId,
         string parameterKey,
         string displayName,
         string inputType,
@@ -33,9 +87,8 @@ public sealed class ParameterDefinition
         bool isRequired,
         string? valuePrefix,
         string? valueSuffix,
-        string? separator)
+        string? separator) : base(id)
     {
-        Id = id ?? Guid.NewGuid();
         PhysicalTypeId = physicalTypeId;
         ParameterKey = parameterKey;
         DisplayName = displayName;
@@ -49,9 +102,12 @@ public sealed class ParameterDefinition
         Separator = separator;
     }
 
+    /// <summary>
+    /// Создает новое определение параметра.
+    /// </summary>
     public static ParameterDefinition Create(
-        Guid? id,
-        Guid physicalTypeId,
+        ParameterDefinitionId? id,
+        PhysicalTypeId physicalTypeId,
         string parameterKey,
         string displayName,
         string inputType,
@@ -61,10 +117,11 @@ public sealed class ParameterDefinition
         bool isRequired,
         string? valuePrefix,
         string? valueSuffix,
-        string? separator)
+        string? separator,
+        IdentityUserId creatorId)
     {
-        return new(
-            id,
+        var paramDef = new ParameterDefinition(
+            id ?? ParameterDefinitionId.New(),
             physicalTypeId,
             parameterKey,
             displayName,
@@ -76,8 +133,14 @@ public sealed class ParameterDefinition
             valuePrefix,
             valueSuffix,
             separator);
+
+        paramDef.SetCreated(creatorId, DateTimeOffset.UtcNow);
+        return paramDef;
     }
 
+    /// <summary>
+    /// Обновляет атрибуты параметра.
+    /// </summary>
     public void Update(
         string parameterKey,
         string displayName,
@@ -88,7 +151,8 @@ public sealed class ParameterDefinition
         bool isRequired,
         string? valuePrefix,
         string? valueSuffix,
-        string? separator)
+        string? separator,
+        IdentityUserId updaterId)
     {
         ParameterKey = parameterKey;
         DisplayName = displayName;
@@ -100,5 +164,7 @@ public sealed class ParameterDefinition
         ValuePrefix = valuePrefix;
         ValueSuffix = valueSuffix;
         Separator = separator;
+
+        SetUpdated(updaterId, DateTimeOffset.UtcNow);
     }
 }

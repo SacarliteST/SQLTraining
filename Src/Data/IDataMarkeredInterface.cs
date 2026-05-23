@@ -1,4 +1,4 @@
-﻿namespace SqlPenitrator.Data;
+﻿namespace SqlTraining.Data;
 
 /// <summary>
 ///  Маркерный интерфейс на сборку

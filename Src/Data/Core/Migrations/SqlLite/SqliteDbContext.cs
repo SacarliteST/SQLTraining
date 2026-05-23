@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using SqlPenitrator.Data.Core.Configurations;
+using SqlTraining.Data.Core.Configurations;
 
-namespace SqlPenitrator.Data.Core.Migrations.SqlLite;
+namespace SqlTraining.Data.Core.Migrations.SqlLite;
 
 internal sealed class SqliteDbContext : SqlTrainingDbContext
 {

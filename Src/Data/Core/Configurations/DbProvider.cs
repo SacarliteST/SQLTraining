@@ -1,4 +1,4 @@
-﻿namespace SqlPenitrator.Data.Core.Configurations;
+﻿namespace SqlTraining.Data.Core.Configurations;
 
 /// <summary>
 /// Провайдеры данных

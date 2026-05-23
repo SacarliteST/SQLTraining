@@ -1,4 +1,4 @@
-﻿namespace SqlPenitrator.Data.Core.Migrations;
+﻿namespace SqlTraining.Data.Core.Migrations;
 
 /// <summary>
 /// Менеджер миграций БД

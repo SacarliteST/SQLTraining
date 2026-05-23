@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using SqlPenitrator.Domain;
+using SqlTraining.Domain;
 
-namespace SqlPenitrator.Data.Template;
+namespace SqlTraining.Data.SqlTreining.Configs;
 
 internal sealed class TaskConfig : IEntityTypeConfiguration<SqlTask>
 {
@@ -13,6 +13,6 @@ internal sealed class TaskConfig : IEntityTypeConfiguration<SqlTask>
         builder.Property(x => x.TaskName).IsRequired().HasMaxLength(256);
         builder.HasOne(x => x.TargetDb).WithMany().HasForeignKey(x => x.TargetDbId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne(x => x.Topic).WithMany(t => t.Tasks).HasForeignKey(x => x.TopicId).OnDelete(DeleteBehavior.Restrict);
-        builder.HasOne(x => x.ReferenceQuery).WithMany().HasForeignKey(x => x.ReferenceQueryId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne(x => x.SqlQuery).WithMany().HasForeignKey(x => x.SqlQueryId).OnDelete(DeleteBehavior.Cascade);
     }
 }

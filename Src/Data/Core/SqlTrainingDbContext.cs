@@ -1,9 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using SqlPenitrator.Data.Core.Configurations;
-using SqlPenitrator.Domain;
+using SqlTraining.Data.Converters;
+using SqlTraining.Data.Core.Configurations;
+using SqlTraining.Data.Extension;
+using SqlTraining.Domain;
+using SqlTraining.Domain.Identifiers;
 
-namespace SqlPenitrator.Data.Core;
+namespace SqlTraining.Data.Core;
 
 /// <summary>
 /// Шаблон контекста базы данных
@@ -14,9 +17,7 @@ internal class SqlTrainingDbContext : DbContext
 
     // Блок 1
     public DbSet<DbmsDictionary> DbmsDictionaries => Set<DbmsDictionary>();
-    public DbSet<AbstractType> AbstractTypes => Set<AbstractType>();
     public DbSet<PhysicalType> PhysicalTypes => Set<PhysicalType>();
-    public DbSet<TypeMapping> TypeMappings => Set<TypeMapping>();
     public DbSet<ParameterDefinition> ParameterDefinitions => Set<ParameterDefinition>();
 
     // Блок 2
@@ -32,8 +33,9 @@ internal class SqlTrainingDbContext : DbContext
 
     // Блок 4
     public DbSet<Topic> Topics => Set<Topic>();
-    public DbSet<ReferenceQuery> ReferenceQueries => Set<ReferenceQuery>();
-    public DbSet<Task> Tasks => Set<Task>();
+    public DbSet<SqlQuery> ReferenceQueries => Set<SqlQuery>();
+    public DbSet<SqlTask> SqlTask => Set<SqlTask>();
+    public DbSet<Attempt> Attempts => Set<Attempt>();
 
     public SqlTrainingDbContext(IOptions<ConnectionOptions> options)
     {
@@ -43,6 +45,7 @@ internal class SqlTrainingDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(IDataMarkeredInterface).Assembly);
+        modelBuilder.UseConventions();
         base.OnModelCreating(modelBuilder);
     }
 
@@ -59,5 +62,14 @@ internal class SqlTrainingDbContext : DbContext
             case DbProvider.PostgreSql: optionsBuilder.UseNpgsql(Options.ConnectionString); break;
             default: throw new InvalidOperationException("Неизвестный тип провайдера базы данных");
         }
+    }
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        base.ConfigureConventions(configurationBuilder);
+
+        configurationBuilder
+            .Properties<IdentityUserId>()
+            .HaveConversion<IdentityUserIdConverter>();
     }
 }

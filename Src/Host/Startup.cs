@@ -1,20 +1,25 @@
-﻿using SqlPenitrator.Application;
-using SqlPenitrator.Data;
-using SqlPenitrator.Web;
+﻿using FluentValidation;
+using FluentValidation.AspNetCore;
+using SqlTraining.Application;
+using SqlTraining.Data;
+using SqlTraining.Web;
 
-namespace SqlPenitrator.Host;
+namespace SqlTraining.Host;
 
 internal static class Startup
 {
     public static void ConfigureServices(WebApplicationBuilder builder)
     {
         var services = builder.Services;
-
+        services.AddMemoryCache();
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen();
         services.AddApplication();
         services.AddData(builder.Configuration);
         services.AddTemplateControllers();
+        services.AddFluentValidationAutoValidation();
+        services.AddFluentValidationClientsideAdapters();
+        services.AddValidatorsFromAssemblyContaining<IWebMarkerInterface>();
     }
 
     public static ILogger CreateLogger()

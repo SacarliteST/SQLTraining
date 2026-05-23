@@ -1,5 +1,12 @@
-﻿using SqlPenitrator.Domain;
+﻿using SqlTraining.Application.Common;
+using SqlTraining.Domain;
+using SqlTraining.Domain.Identifiers;
 
-namespace SqlPenitrator.Application.SqlTrening;
+namespace SqlTraining.Application.SqlTrening;
 
-public interface IPhysicalTypeRepository : IBaseRepository<PhysicalType, Guid> { }
+public interface IPhysicalTypeRepository : IBaseRepository<PhysicalType, PhysicalTypeId>
+{
+    Task<IReadOnlyList<PhysicalType>> GetByIdsWithParametersAsync(
+        IEnumerable<PhysicalTypeId> ids,
+        CancellationToken cancellationToken = default);
+}

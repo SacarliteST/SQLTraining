@@ -1,4 +1,4 @@
-﻿namespace SqlPenitrator.Contracts;
+﻿namespace SqlTraining.Contracts;
 
 /// <summary>
 /// Ответ в виде страницы с информацией о элементах и их кол-ве

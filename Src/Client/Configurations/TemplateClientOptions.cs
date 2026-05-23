@@ -1,4 +1,4 @@
-﻿namespace SqlPenitrator.Client.Configurations;
+﻿namespace SqlTraining.Client.Configurations;
 
 /// <summary>
 /// Опции хранения url серверной части

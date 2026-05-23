@@ -1,40 +1,82 @@
-﻿namespace SqlPenitrator.Domain;
+﻿using SqlTraining.Domain.Common;
+using SqlTraining.Domain.Identifiers;
+
+namespace SqlTraining.Domain;
 
 /// <summary>
-/// Мета-таблица
+/// Описание структуры мета-таблицы в целевой песочнице.
 /// </summary>
-public sealed class MetaTable
+public sealed class MetaTable : AuditableEntity<MetaTableId, IdentityUserId>
 {
-    public Guid Id { get; private set; }
-    public Guid TargetDbId { get; private set; }
-    public string TableName { get; private set; } = string.Empty;
+    /// <summary>
+    /// Идентификатор целевой базы данных (песочницы).
+    /// </summary>
+    public TargetDbId TargetDbId { get; private set; }
+
+    /// <summary>
+    /// Системное имя таблицы в базе данных.
+    /// </summary>
+    public string TableName { get; private set; }
+
+    /// <summary>
+    /// Пользовательское описание таблицы.
+    /// </summary>
     public string? Description { get; private set; }
 
-    // Navigation properties
-    public TargetDb TargetDb { get; private set; } = null!;
+    /// <summary>
+    /// Навигационное свойство целевой базы данных.
+    /// </summary>
+    public TargetDb TargetDb { get; private set; } = default!;
 
     private readonly List<MetaAttribute> attributes = [];
+
+    /// <summary>
+    /// Коллекция мета-атрибутов (колонок) данной таблицы.
+    /// </summary>
     public IReadOnlyCollection<MetaAttribute> Attributes => attributes.AsReadOnly();
 
     private readonly List<DataRecord> dataRecords = [];
+
+    /// <summary>
+    /// Коллекция строк данных (EAV-якорей), принадлежащих таблице.
+    /// </summary>
     public IReadOnlyCollection<DataRecord> DataRecords => dataRecords.AsReadOnly();
 
-    private MetaTable(Guid? id, Guid targetDbId, string tableName, string? description)
+    private MetaTable(MetaTableId id, TargetDbId targetDbId, string tableName, string? description) : base(id)
     {
-        Id = id ?? Guid.NewGuid();
         TargetDbId = targetDbId;
         TableName = tableName;
         Description = description;
     }
 
-    public static MetaTable Create(Guid? id, Guid targetDbId, string tableName, string? description)
+    /// <summary>
+    /// Создает описание новой таблицы.
+    /// </summary>
+    public static MetaTable Create(
+        MetaTableId? id,
+        TargetDbId targetDbId,
+        string tableName,
+        string? description,
+        IdentityUserId creatorId)
     {
-        return new(id, targetDbId, tableName, description);
+        var metaTable = new MetaTable(
+            id ?? MetaTableId.New(),
+            targetDbId,
+            tableName,
+            description);
+
+        metaTable.SetCreated(creatorId, DateTimeOffset.UtcNow);
+        return metaTable;
     }
 
-    public void Update(string tableName, string? description)
+    /// <summary>
+    /// Обновляет параметры мета-таблицы.
+    /// </summary>
+    public void Update(string tableName, string? description, IdentityUserId updaterId)
     {
         TableName = tableName;
         Description = description;
+
+        SetUpdated(updaterId, DateTimeOffset.UtcNow);
     }
 }

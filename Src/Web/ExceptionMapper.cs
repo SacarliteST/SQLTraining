@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
+using SqlTraining.Application.Common.Exceptions;
 
-namespace SqlPenitrator.Web;
+namespace SqlTraining.Web;
 
 internal static class ExceptionMapper
 {
@@ -10,7 +11,7 @@ internal static class ExceptionMapper
         {
             case ArgumentException:
                 return StatusCodes.Status400BadRequest;
-            case KeyNotFoundException:
+            case EntityNotFoundException:
                 return StatusCodes.Status404NotFound;
             default:
                 return StatusCodes.Status500InternalServerError;

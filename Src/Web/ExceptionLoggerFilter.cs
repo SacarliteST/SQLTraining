@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.Logging;
 
-namespace SqlPenitrator.Web;
+namespace SqlTraining.Web;
 
 internal sealed class ExceptionLoggerFilter : IExceptionFilter
 {

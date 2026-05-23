@@ -1,31 +1,75 @@
-﻿namespace SqlPenitrator.Domain;
+﻿using SqlTraining.Domain.Common;
+using SqlTraining.Domain.Identifiers;
 
-public sealed class AttributeParameterValue
+namespace SqlTraining.Domain;
+
+/// <summary>
+/// Значение параметра, примененное к конкретному мета-атрибуту (колонке).
+/// </summary>
+public sealed class AttributeParameterValue : AuditableEntity<AttributeParameterValueId, IdentityUserId>
 {
-    public Guid Id { get; private set; }
-    public Guid MetaAttributeId { get; private set; }
-    public Guid ParameterDefinitionId { get; private set; }
-    public string ParameterValue { get; private set; } = string.Empty;
+    /// <summary>
+    /// Идентификатор мета-атрибута (колонки).
+    /// </summary>
+    public MetaAttributeId MetaAttributeId { get; private set; }
 
-    public MetaAttribute MetaAttribute { get; private set; } = null!;
-    public ParameterDefinition ParameterDefinition { get; private set; } = null!;
+    /// <summary>
+    /// Идентификатор определения параметра физического типа.
+    /// </summary>
+    public ParameterDefinitionId ParameterDefinitionId { get; private set; }
 
-    private AttributeParameterValue(Guid? id, Guid metaAttributeId, Guid parameterDefinitionId, string parameterValue)
+    /// <summary>
+    /// Установленное значение параметра.
+    /// </summary>
+    public string ParameterValue { get; private set; }
+
+    /// <summary>
+    /// Навигационное свойство мета-атрибута.
+    /// </summary>
+    public MetaAttribute MetaAttribute { get; private set; } = default!;
+
+    /// <summary>
+    /// Навигационное свойство определения параметра.
+    /// </summary>
+    public ParameterDefinition ParameterDefinition { get; private set; } = default!;
+
+    private AttributeParameterValue(
+        AttributeParameterValueId id,
+        MetaAttributeId metaAttributeId,
+        ParameterDefinitionId parameterDefinitionId,
+        string parameterValue) : base(id)
     {
-        Id = id ?? Guid.NewGuid();
         MetaAttributeId = metaAttributeId;
         ParameterDefinitionId = parameterDefinitionId;
         ParameterValue = parameterValue;
     }
 
-    public static AttributeParameterValue Create(Guid? id, Guid metaAttributeId, Guid parameterDefinitionId, string parameterValue)
-        => new(id, metaAttributeId, parameterDefinitionId, parameterValue);
+    /// <summary>
+    /// Создает новое значение параметра для атрибута.
+    /// </summary>
+    public static AttributeParameterValue Create(
+        AttributeParameterValueId? id,
+        MetaAttributeId metaAttributeId,
+        ParameterDefinitionId parameterDefinitionId,
+        string parameterValue,
+        IdentityUserId creatorId)
+    {
+        var value = new AttributeParameterValue(
+            id ?? AttributeParameterValueId.New(),
+            metaAttributeId,
+            parameterDefinitionId,
+            parameterValue);
+
+        value.SetCreated(creatorId, DateTimeOffset.UtcNow);
+        return value;
+    }
 
     /// <summary>
-    /// Обновить значение параметра
+    /// Обновляет значение параметра.
     /// </summary>
-    public void Update(string parameterValue)
+    public void Update(string parameterValue, IdentityUserId updaterId)
     {
         ParameterValue = parameterValue;
+        SetUpdated(updaterId, DateTimeOffset.UtcNow);
     }
 }

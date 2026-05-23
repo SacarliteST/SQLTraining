@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using SqlPenitrator.Data.Core.Configurations;
+using SqlTraining.Data.Core.Configurations;
 
-namespace SqlPenitrator.Data.Core.Migrations.PostgreSql;
+namespace SqlTraining.Data.Core.Migrations.PostgreSql;
 
 internal sealed class PostgreSqlDbContext : SqlTrainingDbContext
 {
@@ -10,6 +10,12 @@ internal sealed class PostgreSqlDbContext : SqlTrainingDbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
+        if (Microsoft.EntityFrameworkCore.EF.IsDesignTime)
+        {
+            base.OnConfiguring(optionsBuilder);
+            return;
+        }
+
         if (Options.ConnectionString is null)
         {
             throw new InvalidOperationException("Не задана строка подключения к базе данных");

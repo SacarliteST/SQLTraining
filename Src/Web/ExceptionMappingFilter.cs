@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace SqlPenitrator.Web;
+namespace SqlTraining.Web;
 
 internal sealed class ExceptionMappingFilter : IExceptionFilter
 {

@@ -1,110 +1,118 @@
-﻿using SqlPenitrator.Application;
-using SqlPenitrator.Data.Core;
-
-namespace SqlPenitrator.Data.Template;
-
+﻿using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
-using System.Linq.Expressions;
+using SqlTraining.Application.Common;
+using SqlTraining.Data.Extension;
+using SqlTraining.Domain.Common;
 
-internal abstract class RepositoryBase<TEntity, TKey> : IBaseRepository<TEntity, TKey>
-    where TEntity : class
-    where TKey : IEquatable<TKey>
+namespace SqlTraining.Data;
+
+internal class RepositoryBase<TContext, TEntity, TEntityId> : IBaseRepository<TEntity, TEntityId>
+    where TContext : DbContext
+    where TEntity : class, IEntity<TEntityId>
+    where TEntityId : IIdentifier
 {
-    protected readonly SqlTrainingDbContext DatabaseContext;
+    protected readonly TContext Context;
+    protected readonly DbSet<TEntity> DbSet;
 
-    protected RepositoryBase(SqlTrainingDbContext databaseContext)
+    public RepositoryBase(
+        TContext context)
     {
-        this.DatabaseContext = databaseContext;
+        Context = context;
+        DbSet = context.Set<TEntity>();
     }
 
-    public virtual Task<TEntity?> GetByIdAsync(TKey id, CancellationToken cancellationToken)
+    public Task<TEntity?> GetFirstOrDefaultAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken)
     {
-        return DatabaseContext.Set<TEntity>().FindAsync(new object[] { id }, cancellationToken).AsTask();
+        return Read().FirstOrDefaultAsync(predicate, cancellationToken);
     }
 
-    public virtual Task<TEntity?> GetByIdAsync(
-        TKey id,
-        CancellationToken cancellationToken,
-        params Expression<Func<TEntity, object>>[] includes)
+    /// <inheritdoc />
+    public async Task<(IReadOnlyList<TEntity> Items, int TotalCount)> GetAllAsync(
+        int offset,
+        int limit,
+        Expression<Func<TEntity, bool>>? predicate = null,
+        CancellationToken cancellationToken = default)
     {
-        IQueryable<TEntity> query = DatabaseContext.Set<TEntity>();
+        var query = Read();
 
-        if (includes != null)
+        if (predicate != null)
         {
-            foreach (var include in includes)
-            {
-                query = query.Include(include);
-            }
+            query = query.Where(predicate);
         }
 
-        var keyName = GetPrimaryKeyName();
-        return query.FirstOrDefaultAsync(e => EF.Property<TKey>(e, keyName).Equals(id), cancellationToken);
-    }
-
-    public virtual Task<PageResult<TEntity>> GetAllAsync(Pagination pagination, CancellationToken cancellationToken)
-    {
-        return GetAllAsync(pagination, cancellationToken, Array.Empty<Expression<Func<TEntity, object>>>());
-    }
-
-    public virtual async Task<PageResult<TEntity>> GetAllAsync(
-        Pagination pagination,
-        CancellationToken cancellationToken,
-        params Expression<Func<TEntity, object>>[] includes)
-    {
-        IQueryable<TEntity> query = DatabaseContext.Set<TEntity>();
-
-        if (includes != null)
-        {
-            foreach (var include in includes)
-            {
-                query = query.Include(include);
-            }
-        }
-
-        return await ExecutePagedQueryAsync(query, pagination, cancellationToken);
-    }
-
-    public Task CreateAsync(TEntity item, CancellationToken cancellationToken)
-    {
-        DatabaseContext.Set<TEntity>().Add(item);
-        return DatabaseContext.SaveChangesAsync(cancellationToken);
-    }
-
-    public Task UpdateAsync(TEntity item, CancellationToken cancellationToken)
-    {
-        DatabaseContext.Update(item);
-        return DatabaseContext.SaveChangesAsync(cancellationToken);
-    }
-
-    public Task DeleteAsync(TEntity entity, CancellationToken cancellationToken)
-    {
-        DatabaseContext.Set<TEntity>().Remove(entity);
-        return DatabaseContext.SaveChangesAsync(cancellationToken);
-    }
-
-    private async Task<PageResult<TEntity>> ExecutePagedQueryAsync(
-        IQueryable<TEntity> query,
-        Pagination pagination,
-        CancellationToken cancellationToken)
-    {
-        var totalCount = await query.CountAsync(cancellationToken);
-        var keyName = GetPrimaryKeyName();
+        var totalCount = await query.CountAsync(cancellationToken).ConfigureAwait(false);
 
         var items = await query
-            .OrderBy(e => EF.Property<object>(e, keyName))
-            .Skip(pagination.Offset)
-            .Take(pagination.Limit)
-            .AsNoTracking()
-            .ToListAsync(cancellationToken);
+            .Skip(offset)
+            .Take(limit)
+            .ToReadOnlyListAsync(cancellationToken)
+            .ConfigureAwait(false);
 
-        return new PageResult<TEntity>(items, totalCount);
+        return (items, totalCount);
     }
 
-    private string GetPrimaryKeyName()
+    public Task<IReadOnlyList<TEntity>> GetOrderedByIdsAsync(IReadOnlyList<TEntityId> entityIds, CancellationToken cancellationToken)
     {
-        return DatabaseContext.Model.FindEntityType(typeof(TEntity))
-            ?.FindPrimaryKey()
-            ?.Properties.Select(x => x.Name)
-            .Single() ?? "Id";
+        if (!entityIds.Any())
+        {
+            return Empty.List<TEntity>().AsTask();
+        }
+
+        var entityIdsList = entityIds.ToList();
+        return Read()
+            .Where(entity => entityIdsList.Contains(entity.Id))
+            .OrderBy(entity => entityIdsList.IndexOf(entity.Id))
+            .ToReadOnlyListAsync(cancellationToken);
     }
+
+    public async Task AddAsync(TEntity entity, CancellationToken cancellationToken = default)
+    {
+        await DbSet.AddAsync(entity, cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task AddRangeAsync(IReadOnlyList<TEntity> entities, CancellationToken cancellationToken)
+    {
+        if (!entities.Any())
+        {
+            return;
+        }
+
+        await DbSet.AddRangeAsync(entities, cancellationToken).ConfigureAwait(false);
+      }
+
+    public Task RemoveAsync(TEntity entity, CancellationToken cancellationToken)
+    {
+        DbSet.Remove(entity);
+        return Task.CompletedTask;
+     }
+
+    public Task RemoveRangeAsync(IReadOnlyList<TEntity> entities, CancellationToken cancellationToken)
+    {
+        if (!entities.Any())
+        {
+            return Task.CompletedTask;
+        }
+
+        DbSet.RemoveRange(entities);
+        return Context.SaveChangesAsync(cancellationToken);
+    }
+
+    public Task UpdateAsync(TEntity entity, CancellationToken cancellationToken)
+    {
+        DbSet.Update(entity);
+        return Task.CompletedTask;
+    }
+
+    public Task UpdateRangeAsync(IReadOnlyList<TEntity> entities, CancellationToken cancellationToken)
+    {
+        if (!entities.Any())
+        {
+            return Task.CompletedTask;
+        }
+
+        DbSet.UpdateRange(entities);
+        return Task.CompletedTask;
+    }
+
+    protected IQueryable<TEntity> Read() => DbSet.AsQueryable();
 }

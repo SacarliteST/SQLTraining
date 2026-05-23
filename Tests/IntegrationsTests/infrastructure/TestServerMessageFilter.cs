@@ -2,7 +2,7 @@
 using Microsoft.Extensions.Http;
 using Shouldly;
 
-namespace SqlPenitrator.IntegrationsTest.infrastructure;
+namespace SqlTraining.IntegrationsTest.infrastructure;
 
 internal class TestServerMessageFilter : IHttpMessageHandlerBuilderFilter
 {
